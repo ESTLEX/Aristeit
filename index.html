@@ -7,6 +7,11 @@
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  html, body {
+    overflow-x: hidden;           /* убирает горизонтальный скролл */
+    width: 100%;
+  }
+
   body {
     min-height: 100vh;
     display: flex;
@@ -23,8 +28,7 @@
   /* ===== Навигация ===== */
   .nav {
     position: fixed;
-    top: 0;
-    left: 0;
+    top: 0; left: 0;
     width: 100%;
     display: flex;
     justify-content: center;
@@ -47,20 +51,23 @@
     transition: 0.25s;
   }
 
-  .nav a:hover,
-  .nav a.active {
+  .nav a:hover, .nav a.active {
     color: #fff;
     background: rgba(168, 85, 247, 0.22);
   }
 
   /* ===== Ник ===== */
   .nick {
-    font-size: clamp(48px, 12vw, 130px);
+    font-size: clamp(34px, 9vw, 130px);   /* меньше на телефоне */
     font-weight: 900;
-    letter-spacing: 0.18em;
-    padding-left: 0.18em;
+    letter-spacing: 0.14em;
+    padding-left: 0.14em;
     text-transform: uppercase;
-    transform: scaleX(1.35);
+    transform: scaleX(1.2);               /* мягче растяжение */
+    transform-origin: center;
+    max-width: 100%;
+    text-align: center;
+    white-space: nowrap;
     background: linear-gradient(90deg, #a855f7, #ec4899, #3b82f6);
     -webkit-background-clip: text;
     background-clip: text;
@@ -73,6 +80,16 @@
   @keyframes glow {
     from { filter: drop-shadow(0 0 10px rgba(168,85,247,0.4)); }
     to   { filter: drop-shadow(0 0 30px rgba(236,72,153,0.6)); }
+  }
+
+  /* На телефоне — ещё компактнее */
+  @media (max-width: 480px) {
+    .nick {
+      font-size: clamp(28px, 11vw, 56px);
+      letter-spacing: 0.08em;
+      padding-left: 0.08em;
+      transform: scaleX(1.05);
+    }
   }
 
   /* ===== Кнопки-ссылки ===== */
@@ -108,7 +125,12 @@
   }
   .links a.twitch:hover  { background: #9146FF; border-color: #9146FF; box-shadow: 0 10px 30px rgba(145, 70, 255, 0.6); }
   .links a.youtube:hover { background: #FF0000; border-color: #FF0000; box-shadow: 0 10px 30px rgba(255, 0, 0, 0.6); }
-  .links a.mail:hover    { background: #EA4335; border-color: #EA4335; box-shadow: 0 10px 30px rgba(234, 67, 53, 0.6); }
+
+  /* На телефоне кнопки на всю ширину */
+  @media (max-width: 480px) {
+    .links { width: 100%; flex-direction: column; }
+    .links a { justify-content: center; width: 100%; padding: 18px 24px; font-size: 19px; }
+  }
 
   /* ===== Раздел "Сотрудничество" ===== */
   .collab {
@@ -118,10 +140,11 @@
     gap: 22px;
     text-align: center;
     animation: fadeIn 0.4s ease;
+    padding: 0 10px;
   }
 
   .collab h2 {
-    font-size: clamp(26px, 4vw, 40px);
+    font-size: clamp(24px, 4vw, 40px);
     font-weight: 800;
     letter-spacing: 0.05em;
   }
@@ -139,9 +162,9 @@
     gap: 12px;
     text-decoration: none;
     color: #fff;
-    padding: 20px 48px;
+    padding: 20px 40px;
     border-radius: 60px;
-    font-size: 22px;
+    font-size: clamp(15px, 4vw, 22px);
     font-weight: 700;
     background: rgba(234, 67, 53, 0.18);
     border: 1px solid rgba(234, 67, 53, 0.5);
@@ -149,8 +172,10 @@
     cursor: pointer;
     transition: 0.3s;
     font-family: inherit;
+    max-width: 100%;
+    word-break: break-all;
   }
-  .mail-btn svg { width: 30px; height: 30px; }
+  .mail-btn svg { width: 30px; height: 30px; flex-shrink: 0; }
   .mail-btn:hover {
     background: #EA4335;
     border-color: #EA4335;
@@ -177,13 +202,11 @@
 </head>
 <body>
 
-  <!-- Навигация -->
   <nav class="nav">
     <a href="#" class="active" data-page="home">Главная</a>
     <a href="#" data-page="collab">Сотрудничество</a>
   </nav>
 
-  <!-- Главная -->
   <main id="page-home">
     <h1 class="nick">ESTLEX</h1>
     <div class="links">
@@ -202,7 +225,6 @@
     </div>
   </main>
 
-  <!-- Сотрудничество -->
   <main id="page-collab" class="collab hidden">
     <h2>Сотрудничество</h2>
     <p>По вопросам рекламы, коллабораций и совместных проектов пиши на почту — отвечу в ближайшее время.</p>
@@ -225,14 +247,12 @@
       e.preventDefault();
       navLinks.forEach(l => l.classList.remove('active'));
       link.classList.add('active');
-
       const page = link.dataset.page;
       pageHome.classList.toggle('hidden', page !== 'home');
       pageCollab.classList.toggle('hidden', page !== 'collab');
     });
   });
 
-  // Копирование почты в буфер + открытие почтового клиента
   const mailBtn = document.getElementById('mailBtn');
   const toast = document.getElementById('toast');
 
@@ -241,9 +261,7 @@
       await navigator.clipboard.writeText('astriewv@gmail.com');
       toast.classList.add('show');
       setTimeout(() => toast.classList.remove('show'), 2000);
-    } catch (err) {
-      // fallback, если буфер недоступен
-    }
+    } catch (err) {}
     window.location.href = 'mailto:astriewv@gmail.com';
   });
 </script>
