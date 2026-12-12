@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ESTLEX</title>
+<title>Aristeit</title>
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   html, body {
-    overflow-x: hidden;           /* убирает горизонтальный скролл */
+    overflow-x: hidden;
     width: 100%;
   }
 
@@ -58,12 +58,12 @@
 
   /* ===== Ник ===== */
   .nick {
-    font-size: clamp(34px, 9vw, 130px);   /* меньше на телефоне */
+    font-size: clamp(34px, 9vw, 130px);
     font-weight: 900;
     letter-spacing: 0.14em;
     padding-left: 0.14em;
     text-transform: uppercase;
-    transform: scaleX(1.2);               /* мягче растяжение */
+    transform: scaleX(1.2);
     transform-origin: center;
     max-width: 100%;
     text-align: center;
@@ -82,7 +82,6 @@
     to   { filter: drop-shadow(0 0 30px rgba(236,72,153,0.6)); }
   }
 
-  /* На телефоне — ещё компактнее */
   @media (max-width: 480px) {
     .nick {
       font-size: clamp(28px, 11vw, 56px);
@@ -126,7 +125,6 @@
   .links a.twitch:hover  { background: #9146FF; border-color: #9146FF; box-shadow: 0 10px 30px rgba(145, 70, 255, 0.6); }
   .links a.youtube:hover { background: #FF0000; border-color: #FF0000; box-shadow: 0 10px 30px rgba(255, 0, 0, 0.6); }
 
-  /* На телефоне кнопки на всю ширину */
   @media (max-width: 480px) {
     .links { width: 100%; flex-direction: column; }
     .links a { justify-content: center; width: 100%; padding: 18px 24px; font-size: 19px; }
@@ -208,7 +206,7 @@
   </nav>
 
   <main id="page-home">
-    <h1 class="nick">ESTLEX</h1>
+    <h1 class="nick">Aristeit</h1>
     <div class="links">
       <a class="twitch" href="https://twitch.tv/aristeit" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
